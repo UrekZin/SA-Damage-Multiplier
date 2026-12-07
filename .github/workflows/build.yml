@@ -1,0 +1,40 @@
+name: Build ASI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Baixar MinHook
+        shell: pwsh
+        run: git clone --depth 1 https://github.com/TsudaKageyu/minhook.git minhook
+
+      - name: Compilar o mod
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          cl /nologo /LD /MT /O2 /EHsc /std:c++17 `
+            /D_CRT_SECURE_NO_WARNINGS /Iminhook\include `
+            Main.cpp `
+            minhook\src\buffer.c minhook\src\hook.c minhook\src\trampoline.c minhook\src\hde\hde32.c `
+            /Fe:dist\SA_DamageMultiplier.asi `
+            /link /MACHINE:X86 user32.lib
+          if ($LASTEXITCODE -ne 0) { throw "Falha na compilacao" }
+
+      - name: Copiar INI
+        shell: pwsh
+        run: Copy-Item SA_DamageMultiplier.ini dist\
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SA-Damage-Multiplier
+          path: dist/
