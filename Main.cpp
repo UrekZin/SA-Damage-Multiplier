@@ -86,8 +86,8 @@ static void LoadConfig() {
     const char* p = ini.c_str();
 
     g_Config.enabled       = ReadBool("Damage", "Enabled", 1, p);
-    g_Config.maxMultiplier = std::clamp(ReadFloat("Damage", "MaxMultiplier", 100.0f, p), 1.0f, 100.0f);
-    g_Config.multiplier    = std::clamp(ReadFloat("Damage", "Multiplier", 10.0f, p), 1.0f, g_Config.maxMultiplier);
+    g_Config.maxMultiplier = std::clamp(ReadFloat("Damage", "MaxMultiplier", 10.0f, p), 0.1f, 100.0f);
+    g_Config.multiplier    = std::clamp(ReadFloat("Damage", "Multiplier", 2.0f, p), 0.1f, g_Config.maxMultiplier);
     g_Config.firearms      = ReadBool("AffectedDamage", "Firearms", 1, p);
     g_Config.melee         = ReadBool("AffectedDamage", "Melee", 1, p);
     g_Config.explosives    = ReadBool("AffectedDamage", "Explosives", 1, p);
@@ -119,7 +119,7 @@ static DamageClass Classify(int w) {
 }
 
 static bool ShouldMultiply(const DamageCalc* calc, void* victim) {
-    if (!g_Config.enabled || g_Config.multiplier <= 1.0f) return false;
+    if (!g_Config.enabled || std::fabs(g_Config.multiplier - 1.0f) < 0.001f) return false;
 
     void* player = GetPlayerPed();
     if (!player) return false;
