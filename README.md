@@ -26,7 +26,6 @@ Um mod para GTA San Andreas que permite personalizar o multiplicador de dano cau
 
 ### Requisitos
 
-- GTA San Andreas.
 - [Essentials da MixMods](https://www.mixmods.com.br/).
 - Executável do GTA San Andreas na versão **1.0 US**.
 
@@ -139,7 +138,6 @@ A mod for GTA San Andreas that lets you customize the damage multiplier applied 
 
 ### Requirements
 
-- GTA San Andreas.
 - [MixMods Essentials](https://www.mixmods.com.br/).
 - GTA San Andreas executable in version **1.0 US**.
 
