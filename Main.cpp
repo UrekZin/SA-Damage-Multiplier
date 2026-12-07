@@ -12,7 +12,7 @@
 #include "MinHook.h"
 
 // ---- Enderecos do GTA SA 1.0 US (do Plugin-SDK) ----
-static const uintptr_t ADDR_COMPUTE_DAMAGE_RESPONSE = 0x4B5B20; // CPedDamageResponseCalculator::ComputeDamageResponse
+static const uintptr_t ADDR_COMPUTE_DAMAGE_RESPONSE = 0x4B5AC0; // CPedDamageResponseCalculator::ComputeDamageResponse
 static const uintptr_t ADDR_PLAYERS                 = 0xB7CD98; // CWorld::Players (array de CPlayerInfo)
 static const uintptr_t ADDR_PLAYER_IN_FOCUS         = 0xB7CD74; // CWorld::PlayerInFocus
 static const size_t    SIZEOF_PLAYERINFO            = 0x190;
